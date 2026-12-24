@@ -3,289 +3,278 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>مركز العراق — لوحة الإحصائيات</title>
+  <title>مركز العراق — بوابة القيادة WarEra</title>
   <style>
     :root{
-      --bg:#07090d;
-      --bg-2:#0d1118;
-      --panel:rgba(18,23,33,.78);
-      --panel-2:rgba(27,34,48,.88);
-      --line:rgba(255,255,255,.09);
-      --line-hi:rgba(99,179,237,.35);
-      --txt:#eef2f7;
-      --muted:#9aa6b8;
-      --red:#ce1126;
-      --green:#007a3d;
-      --green-hi:#34d399;
-      --accent:#60a5fa;
+      --bg:#060908;--bg-2:#0c1310;--panel:rgba(14,23,19,.86);--panel-2:rgba(21,34,28,.94);
+      --line:rgba(255,255,255,.10);--line-hi:rgba(52,211,153,.42);
+      --txt:#f1f5f3;--muted:#9fb0a7;--red:#ce1126;--green:#007a3d;
+      --green-hi:#34d399;--gold:#f59e0b;--blue:#60a5fa;--purple:#a78bfa;
     }
     *{box-sizing:border-box}
     html,body{min-height:100%}
     body{
-      margin:0;
-      color:var(--txt);
-      font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
-      background-color:var(--bg);
-      background-image:
-        radial-gradient(900px 480px at 85% -8%, rgba(0,122,61,.22), transparent 60%),
-        radial-gradient(760px 440px at 12% 0%, rgba(206,17,38,.16), transparent 58%),
-        radial-gradient(640px 420px at 50% 100%, rgba(96,165,250,.10), transparent 65%),
-        linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size:auto,auto,auto,36px 36px,36px 36px;
+      margin:0;color:var(--txt);font:14.5px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(900px 460px at 85% -10%,rgba(0,122,61,.26),transparent 60%),
+        radial-gradient(700px 420px at 10% 0%,rgba(206,17,38,.16),transparent 58%),
+        linear-gradient(135deg,rgba(255,255,255,.02) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.02) 75%,transparent 75%,transparent),
+        var(--bg);
+      background-size:auto,auto,28px 28px,auto;
+      padding-bottom:84px;
     }
     header{
-      position:sticky;top:0;z-index:20;
-      backdrop-filter:blur(14px);
-      background:rgba(10,13,20,.78);
-      border-bottom:1px solid var(--line);
-      box-shadow:0 10px 30px rgba(0,0,0,.35);
+      position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);
+      background:rgba(7,12,10,.86);border-bottom:1px solid var(--line);
     }
-    .hdr-inner{
-      max-width:860px;margin:auto;padding:12px 16px;
-      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    .hdr{
+      max-width:980px;margin:auto;padding:10px 14px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
       border-top:3px solid var(--red);
     }
-    .brand{display:flex;align-items:center;gap:12px}
-    .brand-title{font-weight:800;font-size:1.08rem;letter-spacing:.2px}
-    .brand-sub{color:var(--muted);font-size:.82rem}
-    .flag-stripe{
-      width:44px;height:4px;border-radius:999px;margin-top:4px;
-      background:linear-gradient(90deg,var(--red) 33%,#fff 33% 66%,var(--green) 66%);
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .title{font-weight:800;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sub{font-size:.78rem;color:var(--muted)}
+    main{max-width:980px;margin:auto;padding:14px}
+    .card,.kpi{
+      background:var(--panel);border:1px solid var(--line);border-radius:14px;
+      padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,.28);
     }
-    main{max-width:860px;margin:auto;padding:18px 16px 48px}
-    .panel{
-      background:var(--panel);
-      backdrop-filter:blur(12px);
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:14px;
-      box-shadow:0 12px 32px rgba(0,0,0,.28);
-    }
-    .toolbar{display:grid;grid-template-columns:1fr auto auto;gap:8px}
-    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-    .tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-    .tab{
-      width:auto;margin:0;padding:7px 14px;border-radius:999px;
-      background:var(--panel);border:1px solid var(--line);
-      color:var(--muted);cursor:pointer;font-size:.88rem;transition:.18s ease
-    }
-    .tab:hover{border-color:var(--line-hi);color:var(--txt)}
-    .tab.active{
-      background:linear-gradient(135deg,var(--green),#0b9952);
-      color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(0,122,61,.35)
-    }
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+    .kpi{border-bottom:3px solid var(--green-hi)}
+    .kpi.gold{border-bottom-color:var(--gold)}
+    .kpi.red{border-bottom-color:var(--red)}
+    .kpi.blue{border-bottom-color:var(--blue)}
+    .kpi.purple{border-bottom-color:var(--purple)}
+    .kpi .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.82rem}
+    .kpi b{display:block;font-size:1.45rem;margin-top:6px;color:#fff}
+    .kpi small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
     h2{
-      font-size:1.04rem;border-right:4px solid var(--red);padding-right:10px;
-      margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center
+      margin:20px 0 10px;font-size:1.02rem;padding-right:10px;
+      border-right:4px solid var(--red);display:flex;justify-content:space-between;align-items:center;gap:8px;
     }
-    .badge{
-      font-size:.78rem;color:var(--muted);font-weight:500;
-      background:rgba(255,255,255,.04);border:1px solid var(--line);
-      padding:2px 9px;border-radius:999px
+    .pill{
+      font-size:.76rem;color:var(--muted);background:rgba(255,255,255,.05);
+      border:1px solid var(--line);padding:2px 9px;border-radius:999px;
     }
-    .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-    .kpi,.c{
-      background:var(--panel);backdrop-filter:blur(10px);
-      border:1px solid var(--line);border-bottom:2px solid rgba(52,211,153,.65);
-      border-radius:14px;padding:12px 14px;transition:transform .16s ease,border-color .16s ease
-    }
-    .c:hover,.kpi:hover{transform:translateY(-1px);border-color:var(--line-hi)}
-    .kpi{text-align:center}
-    .kpi b{display:block;font-size:1.35rem;color:#fff}
-    .kpi span{color:var(--muted);font-size:.84rem}
-    .c{margin-top:9px}
-    .c-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-    .entity{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
-    .avatar{
-      width:26px;height:26px;border-radius:8px;object-fit:cover;
-      border:1px solid rgba(255,255,255,.16);background:var(--panel-2);
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .mt-8{margin-top:8px}.mt-12{margin-top:12px}
+    .entity{display:inline-flex;align-items:center;gap:7px}
+    .av{
+      width:24px;height:24px;border-radius:999px;overflow:hidden;flex:0 0 auto;
       display:inline-flex;align-items:center;justify-content:center;
-      font-size:.72rem;font-weight:700;color:#fff;flex:0 0 auto;overflow:hidden
+      background:var(--panel-2);border:1px solid rgba(255,255,255,.16);
+      font-size:.7rem;font-weight:800;color:#fff;
     }
-    .avatar.lg{width:40px;height:40px;border-radius:11px;font-size:.9rem}
-    .avatar.round{border-radius:999px}
+    .av.lg{width:42px;height:42px;border-radius:12px;font-size:.9rem}
+    .av.sq{border-radius:7px;width:28px;height:20px}
     .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
     .chip{
-      display:inline-flex;align-items:center;gap:6px;
-      background:rgba(255,255,255,.04);border:1px solid var(--line);
-      border-radius:999px;padding:3px 9px 3px 5px;font-size:.84rem
+      display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;
+      border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.82rem;
     }
-    .bar{height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:10px 0;display:flex}
-    .bar-atk{background:linear-gradient(90deg,#991b1b,var(--red));height:100%}
-    .bar-def{background:linear-gradient(90deg,var(--green),var(--green-hi));height:100%}
-    .meta{color:var(--muted);font-size:.87rem;margin-top:6px}
-    .err{border-bottom-color:var(--red);color:#fca5a5}
-    a{color:var(--green-hi);text-decoration:none}
-    a:hover{text-decoration:underline}
-    input,button{
-      font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);
-      background:var(--bg-2);color:var(--txt);outline:none
+    .bar{height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;display:flex;margin:8px 0}
+    .bar-a{background:linear-gradient(90deg,#991b1b,var(--red))}
+    .bar-d{background:linear-gradient(90deg,var(--green),var(--green-hi))}
+    .rank-row{
+      display:flex;justify-content:space-between;align-items:center;gap:10px;
+      padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);
+      border:1px solid var(--line);margin-top:7px;
     }
-    input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(96,165,250,.15)}
-    button{cursor:pointer;background:var(--panel-2);font-weight:600;transition:.16s ease}
+    .rank-num{font-weight:800;color:var(--green-hi);min-width:44px}
+    input,select,button{
+      font:inherit;color:var(--txt);background:var(--bg-2);
+      border:1px solid var(--line);border-radius:10px;padding:8px 11px;outline:none;
+    }
+    button{cursor:pointer;background:var(--panel-2);font-weight:600}
     button:hover{border-color:var(--line-hi)}
-    button.primary{
-      background:linear-gradient(135deg,var(--green),#0b9952);
-      border-color:transparent;color:#fff
+    button.primary{background:linear-gradient(135deg,var(--green),#0c9b54);border-color:transparent;color:#fff}
+    button.active-nav{background:var(--gold);color:#111;border-color:transparent}
+    a{color:var(--green-hi);text-decoration:none}
+    .muted{color:var(--muted)}.err{border-color:rgba(206,17,38,.55);color:#fca5a5}.hidden{display:none!important}
+    .drawer-backdrop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+    .drawer{
+      position:fixed;top:0;bottom:0;right:0;width:min(390px,94vw);z-index:60;
+      background:#0b120f;border-left:1px solid var(--line);padding:16px;overflow:auto;
     }
-    button:disabled{opacity:.55;cursor:not-allowed}
-    .check{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem;cursor:pointer}
-    .check input{width:auto;margin:0}
-    .msg{color:var(--muted);font-size:.88rem;margin:10px 0 0}
-    .hidden{display:none!important}
+    .ministry-card{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;cursor:pointer}
+    .ministry-card:hover{border-color:var(--line-hi)}
+    .m-ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+    .bottom-nav{
+      position:fixed;left:0;right:0;bottom:0;z-index:35;
+      background:rgba(8,13,11,.94);backdrop-filter:blur(14px);
+      border-top:1px solid var(--line);
+      display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px;
+    }
+    .bottom-nav button{
+      background:transparent;border:none;border-radius:10px;padding:6px 2px;
+      display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.74rem;color:var(--muted);
+    }
+    .bottom-nav button.active{color:var(--green-hi);background:rgba(52,211,153,.09)}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem}
   </style>
 </head>
 <body>
   <header>
-    <div class="hdr-inner">
+    <div class="hdr">
       <div class="brand">
-        <div id="hdrFlag" class="avatar lg">IQ</div>
-        <div>
-          <div class="brand-title">مركز إحصائيات العراق</div>
-          <div class="brand-sub">لوحة متابعة مباشرة • أسلوب WarEra AI Studio</div>
-          <div class="flag-stripe"></div>
+        <div id="hdrAvatar" class="av lg">IQ</div>
+        <div style="min-width:0">
+          <div id="hdrTitle" class="title">بوابة القيادة — Iraq</div>
+          <div id="hdrSub" class="sub">جارٍ التحميل…</div>
         </div>
       </div>
-      <div class="row" style="margin:0">
-        <a href="./">← رجوع</a>
-        <button id="copySummary" type="button">نسخ ملخص</button>
-        <button id="exportCsv" type="button">CSV</button>
+      <div class="row">
+        <button id="openDrawer" class="primary" type="button">☰ القيادة والأدوات</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="panel">
-      <div class="toolbar">
-        <input id="key" type="password" placeholder="توكن wae_ (اختياري — يُحفظ محلياً)">
-        <button id="clearKey" type="button">مسح</button>
-        <button id="go" class="primary" type="button">تحديث</button>
+    <div class="card row" style="justify-content:space-between">
+      <div class="row" style="flex:1">
+        <select id="countrySelect" style="min-width:170px"></select>
+        <input id="filter" type="search" placeholder="فلترة المعارك / المتبرعين / الترتيب..." style="flex:1;min-width:190px">
       </div>
       <div class="row">
-        <label class="check"><input id="autoRefresh" type="checkbox"> تحديث تلقائي كل 60 ثانية</label>
-        <input id="filter" type="search" placeholder="فلترة المعارك أو المتبرعين..." style="flex:1;min-width:210px">
+        <button id="refreshBtn" type="button">تحديث</button>
+        <button id="copyBrief" type="button">نسخ تقرير</button>
       </div>
-      <p id="msg" class="msg">جاهز…</p>
-    </section>
-
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="all" type="button">الكل</button>
-      <button class="tab" data-tab="ally" type="button">التحالف</button>
-      <button class="tab" data-tab="war" type="button">الحروب</button>
-      <button class="tab" data-tab="don" type="button">الدعم المالي</button>
     </div>
 
-    <section data-section="all ally war don">
-      <h2>المؤشرات العامة <span class="badge" id="countryTag"></span></h2>
-      <div class="g" id="top"></div>
+    <section data-tab="overview">
+      <h2>المؤشرات الوطنية <span class="pill" id="apiStatus">API جاهز</span></h2>
+      <div class="grid-2" id="kpiGrid"></div>
+
+      <h2>الترتيب العالمي للدولة <span class="pill" id="rankTag"></span></h2>
+      <div id="rankList"></div>
     </section>
 
-    <section data-section="all ally">
-      <h2>التحالف والحلفاء</h2>
-      <div id="ally"></div>
+    <section data-tab="defense" class="hidden">
+      <h2>الثروات والأقاليم المحصنة</h2>
+      <div class="grid-2" id="infraGrid"></div>
+      <h2>الحروب الجارية والأوردرات <span class="pill" id="warPill"></span></h2>
+      <div id="warList"></div>
+      <h2>صدارة الوحدات العسكرية (إن توفرت)</h2>
+      <div id="muList"></div>
     </section>
 
-    <section data-section="all war">
-      <h2>الحروب الجارية والأوردرات <span class="badge" id="warCount"></span></h2>
-      <div id="war"></div>
+    <section data-tab="economy" class="hidden">
+      <h2>الدعم المالي والتبرعات <span class="pill" id="donPill"></span></h2>
+      <div class="row">
+        <button id="csvBtn" type="button">تصدير CSV</button>
+        <button id="jsonBtn" type="button">تصدير JSON</button>
+      </div>
+      <div id="donList" class="mt-8"></div>
     </section>
 
-    <section data-section="all don">
-      <h2>الدعم المالي (آخر 100 تبرع) <span class="badge" id="donTotal"></span></h2>
-      <div id="don"></div>
+    <section data-tab="history" class="hidden">
+      <h2>الدبلوماسية والتحالفات</h2>
+      <div id="diplomacyBox"></div>
+      <h2>السجل والملخص التنفيذي</h2>
+      <div id="historyBox" class="card mono"></div>
+    </section>
+
+    <section data-tab="ministries" class="hidden">
+      <h2>أقسام الدولة والوزارات</h2>
+      <div class="grid-3" id="ministriesGrid"></div>
     </section>
   </main>
 
+  <div id="backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="drawer" class="drawer hidden" aria-label="أقسام القيادة والأدوات">
+    <div class="row" style="justify-content:space-between">
+      <strong>أقسام القيادة والأدوات</strong>
+      <button id="closeDrawer" type="button">✕</button>
+    </div>
+    <div class="mt-12">
+      <label class="sub">توكن wae_ (اختياري — يُحفظ محلياً)</label>
+      <div class="row mt-8">
+        <input id="tokenInput" type="password" placeholder="wae_..." style="flex:1">
+        <button id="clearToken" type="button">مسح</button>
+      </div>
+      <div class="row mt-8">
+        <label class="sub"><input id="autoChk" type="checkbox"> تحديث تلقائي كل 60 ثانية</label>
+      </div>
+      <div class="grid-2 mt-12">
+        <button id="exportJsonDrawer" type="button">تصدير بيانات الدولة (JSON)</button>
+        <button id="exportCsvDrawer" type="button">تصدير التبرعات (CSV)</button>
+      </div>
+      <div id="lastSync" class="sub mt-12"></div>
+    </div>
+
+    <h2>الأقسام والوزارات</h2>
+    <div id="drawerMinistries"></div>
+  </aside>
+
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button data-nav="overview" class="active" type="button"><span>🏠</span><span>الرئيسية</span></button>
+    <button data-nav="defense" type="button"><span>🛡️</span><span>الدفاع</span></button>
+    <button data-nav="economy" type="button"><span>🪙</span><span>الاقتصاد</span></button>
+    <button data-nav="history" type="button"><span>📜</span><span>التاريخ</span></button>
+    <button data-nav="ministries" type="button"><span>🏛️</span><span>الوزارات</span></button>
+  </nav>
+
   <script>
-    const $ = id => document.getElementById(id);
     const API = "https://api2.warera.io/trpc/";
-    const KEY_STORAGE = "warera_wae_token_v1";
+    const TOKEN_KEY = "warera_wae_token_v2";
+    const $ = id => document.getElementById(id);
+
+    // خريطة ISO-2 سريعة لأشهر الدول لتأمين صور الأعلام عند غيابها عن الـ API
+    const ISO_MAP = {
+      "Iraq":"iq","Algeria":"dz","Saudi Arabia":"sa","United Arab Emirates":"ae","Oman":"om",
+      "Bahrain":"bh","Qatar":"qa","Kuwait":"kw","Jordan":"jo","Lebanon":"lb","Palestine":"ps",
+      "Egypt":"eg","Morocco":"ma","Tunisia":"tn","Libya":"ly","Yemen":"ye","Syria":"sy",
+      "Italy":"it","Mongolia":"mn","Slovenia":"si","Liechtenstein":"li","Puerto Rico":"pr",
+      "Estonia":"ee","Latvia":"lv","Afghanistan":"af","India":"in","Eritrea":"er","Papua New Guinea":"pg",
+      "Colombia":"co","Germany":"de","France":"fr","Spain":"es","Portugal":"pt","Netherlands":"nl",
+      "Belgium":"be","South Africa":"za","Andorra":"ad","Congo":"cg","Iran":"ir","Niger":"ne","Burkina Faso":"bf"
+    };
+
+    // قاموس شعارات تحالفات اختياري (يمكن تحديثه من ملف alliance-logos.json في المستودع)
+    const ALLIANCE_OVERRIDES = {
+      // مثال: ".P.A.S.T.A": "https://.../pasta.png"
+    };
+
+    const MINISTRIES = [
+      { id:"overview", title:"النظرة العامة", desc:"خلاصة الدولة، الموارد والترتيب العالمي", badge:"عام", color:"rgba(245,158,11,.18)", ico:"📊" },
+      { id:"defense", title:"وزارة الدفاع", desc:"الموارد، غرفة الحرب، التكتلات والداميج", badge:"حربي", color:"rgba(52,211,153,.18)", ico:"🛡️" },
+      { id:"history", title:"وزارة الخارجية", desc:"التحالفات بأعلام الدول، الدفاع المشترك والجبهات", badge:"دبلوماسي", color:"rgba(96,165,250,.18)", ico:"🌐" },
+      { id:"economy", title:"وزارة الاقتصاد", desc:"التبرعات، الخزينة، التصدير والتحليلات", badge:"مالي", color:"rgba(245,158,11,.18)", ico:"🪙" },
+      { id:"ministries", title:"الوزارات والقيادة", desc:"دليل الأقسام والأدوات والربط المباشر", badge:"إدارة", color:"rgba(167,139,250,.18)", ico:"🏛️" }
+    ];
 
     const state = {
+      countries: [],
+      byId: new Map(),
+      selectedName: "Iraq",
       donations: [],
-      summaryText: "",
+      lastPayload: null,
       timer: null,
-      activeTab: "all",
-      countriesById: new Map(),
-      alliancesById: new Map()
+      tab: "overview"
     };
 
-    const el = (tag, text, cls) => {
-      const node = document.createElement(tag);
-      if (text != null) node.textContent = text;
-      if (cls) node.className = cls;
-      return node;
+    const el = (t, txt, cls) => {
+      const n = document.createElement(t);
+      if (txt != null) n.textContent = txt;
+      if (cls) n.className = cls;
+      return n;
     };
+    const fmt = v => Number(v || 0).toLocaleString("en", { notation: "compact", maximumFractionDigits: 2 });
 
-    const fmtNum = v => Number(v || 0).toLocaleString("en", { notation: "compact", maximumFractionDigits: 2 });
-
-    function unwrapTrpc(payload) {
-      const d = payload?.result?.data;
-      if (d && typeof d === "object" && "json" in d) return d.json;
-      return d;
-    }
-
-    function pickImageUrl(obj, kind = "country") {
-      if (!obj || typeof obj !== "object") return "";
-      const keys = kind === "alliance"
-        ? ["logo", "emblem", "image", "avatar", "icon", "flag", "flagUrl", "banner"]
-        : ["flag", "flagUrl", "image", "avatar", "icon", "logo", "emblem"];
-      for (const k of keys) {
-        const val = obj[k];
-        if (typeof val === "string" && val.trim()) {
-          if (/^https?:\/\//i.test(val) || val.startsWith("data:")) return val.trim();
-          return `https://app.warera.io/${val.replace(/^\/+/, "")}`;
-        }
-      }
-      return "";
-    }
-
-    function makeAvatar(name, url, opts = {}) {
-      const box = el("span", null, "avatar" + (opts.lg ? " lg" : "") + (opts.round ? " round" : ""));
-      const initials = (name || "?")
-        .replace(/[^\p{L}\p{N}\s]/gu, "")
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(w => w[0])
-        .join("")
-        .toUpperCase() || "؟";
-
-      if (url) {
-        const img = document.createElement("img");
-        img.src = url;
-        img.alt = name || "";
-        img.loading = "lazy";
-        img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
-        img.onerror = () => {
-          img.remove();
-          box.textContent = initials;
-        };
-        box.append(img);
-      } else {
-        box.textContent = initials;
-      }
-      return box;
-    }
-
-    function countryBadge(id, round = false) {
-      const c = state.countriesById.get(id);
-      const name = c?.name || "غير معروف";
-      const wrap = el("span", null, "entity");
-      wrap.append(makeAvatar(name, pickImageUrl(c, "country"), { round }));
-      wrap.append(el("span", name));
-      return wrap;
+    function unwrap(json) {
+      const d = json?.result?.data;
+      return (d && typeof d === "object" && "json" in d) ? d.json : d;
     }
 
     async function call(path, input = {}, post = false, timeoutMs = 12000) {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), timeoutMs);
-      const token = $("key").value.trim();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      const token = $("tokenInput").value.trim();
       const headers = {};
       if (token) headers["X-API-Key"] = token;
       if (post) headers["Content-Type"] = "application/json";
-
       const url = API + path + (post ? "" : "?input=" + encodeURIComponent(JSON.stringify(input)));
       try {
         const res = await fetch(url, {
@@ -294,310 +283,371 @@
           body: post ? JSON.stringify(input) : undefined,
           signal: ctrl.signal
         });
-        if (!res.ok) {
-          if (res.status === 401) throw new Error("يحتاج توكن صحيح");
-          if (res.status === 429) throw new Error("حد الطلبات، انتظر دقيقة");
-          throw new Error("خطأ " + res.status);
-        }
-        return unwrapTrpc(await res.json());
-      } catch (err) {
-        if (err.name === "AbortError") throw new Error("انتهت مهلة الاتصال");
-        throw err;
+        if (!res.ok) throw new Error(res.status === 401 ? "يحتاج توكن صحيح" : res.status === 429 ? "حد الطلبات" : "HTTP " + res.status);
+        return unwrap(await res.json());
       } finally {
-        clearTimeout(t);
+        clearTimeout(timer);
       }
     }
 
-    function card(box, text, extraClass = "") {
-      const d = el("div", null, "c " + extraClass);
-      d.textContent = text;
-      box.append(d);
-      return d;
+    function normalizeUrl(u) {
+      if (!u || typeof u !== "string") return "";
+      const s = u.trim();
+      if (/^https?:\/\//i.test(s) || s.startsWith("data:")) return s;
+      return "https://app.warera.io/" + s.replace(/^\/+/, "");
     }
 
-    async function part(id, fn) {
-      const box = $(id);
-      box.replaceChildren();
+    function countrySources(c) {
+      const list = [];
+      for (const k of ["flag", "flagUrl", "image", "avatar", "icon", "logo", "emblem"]) {
+        const u = normalizeUrl(c?.[k]);
+        if (u) list.push(u);
+      }
+      const code = (c?.code || c?.iso2 || ISO_MAP[c?.name] || "").toString().toLowerCase();
+      if (code && code.length === 2) {
+        list.push(`https://flagcdn.com/w80/${code}.png`);
+        list.push(`https://hatscripts.github.io/circle-flags/flags/${code}.svg`);
+      }
+      return [...new Set(list)];
+    }
+
+    function allianceSources(a) {
+      const list = [];
+      if (a?.name && ALLIANCE_OVERRIDES[a.name]) list.push(ALLIANCE_OVERRIDES[a.name]);
+      for (const k of ["logo", "emblem", "image", "avatar", "icon", "flag", "flagUrl", "banner"]) {
+        const u = normalizeUrl(a?.[k]);
+        if (u) list.push(u);
+      }
+      return [...new Set(list)];
+    }
+
+    function svgEmblem(name) {
+      const s = String(name || "WA");
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360;
+      const letters = s.replace(/[^A-Za-z0-9\u0600-\u06FF]/g, "").slice(0, 2).toUpperCase() || "WA";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="hsl(${h},72%,42%)"/>
+          <stop offset="100%" stop-color="hsl(${(h+55)%360},72%,24%)"/>
+        </linearGradient></defs>
+        <rect width="64" height="64" rx="16" fill="url(#g)"/>
+        <text x="32" y="39" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="22" font-weight="800">${letters}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function makeAvatar(label, sources = [], cls = "") {
+      const box = el("span", null, "av " + cls);
+      const list = [...sources, svgEmblem(label)];
+      let idx = 0;
+      const img = document.createElement("img");
+      img.alt = label || "";
+      img.loading = "lazy";
+      img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+      img.onerror = () => {
+        idx += 1;
+        if (idx < list.length) img.src = list[idx];
+        else img.remove();
+      };
+      img.src = list[0];
+      box.append(img);
+      return box;
+    }
+
+    function countryChip(id) {
+      const c = state.byId.get(id);
+      const name = c?.name || "غير معروف";
+      const wrap = el("span", null, "entity");
+      wrap.append(makeAvatar(name, countrySources(c), "sq"), el("span", name));
+      return wrap;
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hidden", s.dataset.tab !== tab));
+      document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.nav === tab));
+    }
+
+    function renderMinistries() {
+      const grid = $("ministriesGrid"), drawerM = $("drawerMinistries");
+      grid.replaceChildren(); drawerM.replaceChildren();
+      for (const m of MINISTRIES) {
+        const card = el("div", null, "card ministry-card");
+        const ico = el("div", m.ico, "m-ico"); ico.style.background = m.color;
+        const body = el("div");
+        body.append(el("strong", m.title), el("div", m.desc, "sub"));
+        card.append(body, ico);
+        card.onclick = () => { setTab(m.id); closeDrawer(); };
+        grid.append(card);
+
+        const row = el("div", null, "rank-row");
+        row.style.cursor = "pointer";
+        row.append(el("span", m.ico), el("strong", m.title), el("span", m.badge, "pill"));
+        row.onclick = () => { setTab(m.id); closeDrawer(); };
+        drawerM.append(row);
+      }
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function loadAll() {
+      $("refreshBtn").disabled = true;
+      $("apiStatus").textContent = "جارٍ الجلب…";
       try {
-        await fn(box);
+        const countriesRes = await call("country.getAllCountries");
+        const countries = Array.isArray(countriesRes) ? countriesRes : [];
+        state.countries = countries;
+        state.byId = new Map(countries.map(c => [c._id, c]));
+
+        const sel = $("countrySelect");
+        if (!sel.options.length) {
+          for (const c of [...countries].sort((a,b) => String(a.name).localeCompare(String(b.name)))) {
+            const opt = document.createElement("option");
+            opt.value = c.name; opt.textContent = c.name;
+            if (c.name === state.selectedName) opt.selected = true;
+            sel.append(opt);
+          }
+        }
+
+        const target = countries.find(c => c.name === state.selectedName) || countries.find(c => c.name === "Iraq") || countries[0];
+        if (!target) throw new Error("لا توجد دول متاحة");
+        state.selectedName = target.name;
+
+        $("hdrTitle").textContent = `بوابة القيادة — ${target.name}`;
+        $("hdrSub").textContent = `ID: ${target._id}`;
+        $("hdrAvatar").replaceWith(Object.assign(makeAvatar(target.name, countrySources(target), "lg"), { id: "hdrAvatar" }));
+
+        // الأراضي والترقيات
+        let mine = [];
+        try {
+          const regObj = await call("region.getRegionsObject");
+          mine = Object.values(regObj || {}).filter(r => r.country === target._id);
+        } catch {}
+
+        let bases = 0, bunkers = 0;
+        try {
+          const upg = await call("upgrade.getMapUpgrades");
+          const ids = new Set(mine.map(r => r._id));
+          const list = Array.isArray(upg) ? upg : (upg?.items || []);
+          const active = list.filter(u => ids.has(u.region || u.regionId) && u.status === "active");
+          bases = active.filter(u => u.upgradeType === "base").length;
+          bunkers = active.filter(u => u.upgradeType === "bunker").length;
+        } catch {}
+
+        // المؤشرات والترتيب العالمي
+        const r = target.rankings || {};
+        const kpis = [
+          ["خزينة الدولة", fmt(target.money), "النقد المتاح", "gold"],
+          ["ضرر الأسبوع", fmt((r.weeklyCountryDamages || r.weeklyDamages)?.value), "الأداء الأسبوعي", ""],
+          ["ضرر الدولة الكلي", fmt((r.countryDamages || r.damages)?.value), "التراكمي", "red"],
+          ["الأراضي المملوكة", String(mine.length), `قواعد: ${bases} • مخابئ: ${bunkers}`, "blue"]
+        ];
+        const kpiGrid = $("kpiGrid"); kpiGrid.replaceChildren();
+        for (const [label, val, sub, tone] of kpis) {
+          const box = el("div", null, "kpi " + tone);
+          box.append(el("div", null, "top"), el("b", val), el("small", sub));
+          box.firstChild.append(el("span", label));
+          kpiGrid.append(box);
+        }
+
+        const rankList = $("rankList"); rankList.replaceChildren();
+        const entries = Object.entries(r);
+        $("rankTag").textContent = `${entries.length} مؤشر`;
+        for (const [k, v] of entries) {
+          const row = el("div", null, "rank-row");
+          row.append(
+            el("span", v?.rank ? `#${v.rank}` : "—", "rank-num"),
+            el("span", k),
+            el("strong", fmt(v?.value ?? v))
+          );
+          rankList.append(row);
+        }
+
+        // البنية التحتية
+        const infraGrid = $("infraGrid"); infraGrid.replaceChildren();
+        for (const [t, v, tone] of [["قواعد عسكرية نشطة", bases, ""], ["مخابئ نشطة", bunkers, "gold"], ["الأقاليم", mine.length, "blue"], ["الحلفاء المباشرون", (target.allies || []).length, "purple"]]) {
+          const b = el("div", null, "kpi " + tone);
+          b.append(el("div", t, "top"), el("b", String(v)));
+          infraGrid.append(b);
+        }
+
+        // الحروب الجارية
+        const warList = $("warList"); warList.replaceChildren();
+        let activeBattles = [];
+        try {
+          const bRes = await call("battle.getBattles", { countryId: target._id, isActive: true, limit: 15 });
+          activeBattles = bRes?.items || [];
+        } catch (e) {
+          warList.append(el("div", "تعذّر جلب المعارك: " + e.message, "card err"));
+        }
+        $("warPill").textContent = `${activeBattles.length} جبهة`;
+        for (const b of activeBattles) {
+          const side = b.attacker?.country === target._id ? "attacker" : "defender";
+          const aDmg = Number(b.attacker?.damages || 0), dDmg = Number(b.defender?.damages || 0);
+          const tot = aDmg + dDmg || 1;
+          const card = el("div", null, "card mt-8");
+          const head = el("div", null, "row"); head.style.justifyContent = "space-between";
+          const vs = el("div", null, "entity");
+          vs.append(countryChip(b.attacker?.country), el("strong", "ضد"), countryChip(b.defender?.country));
+          head.append(vs, el("span", side === "attacker" ? "مهاجم" : "مدافع", "pill"));
+          const bar = el("div", null, "bar");
+          const ba = el("div", null, "bar-a"); ba.style.width = `${(aDmg/tot)*100}%`;
+          const bd = el("div", null, "bar-d"); bd.style.width = `${(dDmg/tot)*100}%`;
+          bar.append(ba, bd);
+          const link = el("a", "فتح المعركة ↗"); link.href = "https://app.warera.io/battle/" + b._id; link.target = "_blank"; link.rel = "noopener";
+          card.append(head, bar, el("div", `الضرر: ${fmt(aDmg)} / ${fmt(dDmg)}`, "sub"), link);
+          warList.append(card);
+        }
+
+        // صدارة الوحدات (تجريبية حسب توفر الـ endpoint)
+        const muList = $("muList"); muList.replaceChildren();
+        try {
+          const mu = await call("mu.getLeaderboard", { countryId: target._id, limit: 5 });
+          const items = mu?.items || mu || [];
+          if (Array.isArray(items) && items.length) {
+            items.forEach((m, i) => {
+              const row = el("div", null, "rank-row");
+              row.append(el("span", `#${i+1}`, "rank-num"), el("span", m.name || m._id), el("strong", fmt(m.damage || m.score || 0)));
+              muList.append(row);
+            });
+          } else muList.append(el("div", "لا توجد بيانات وحدات متاحة حالياً من الـ API.", "card sub"));
+        } catch {
+          muList.append(el("div", "قسم صدارة الوحدات بانتظار مطابقة endpoint أو صلاحية التوكن.", "card sub"));
+        }
+
+        // التبرعات
+        const donList = $("donList"); donList.replaceChildren();
+        const sums = new Map(); let totalDon = 0;
+        try {
+          const tx = await call("transaction.getPaginatedTransactions", { countryId: target._id, transactionType: "donation", limit: 100 }, true);
+          for (const t of (tx?.items || [])) {
+            if (t.sellerCountryId !== target._id) continue;
+            const id = t.buyerCountryId || "";
+            const name = id ? (state.byId.get(id)?.name || "غير معروف") : "غير محدد";
+            const amt = Number(t.money || 0);
+            const cur = sums.get(name) || { id, total: 0 };
+            cur.total += amt; sums.set(name, cur); totalDon += amt;
+          }
+        } catch (e) {
+          donList.append(el("div", "تعذّر جلب التبرعات: " + e.message, "card err"));
+        }
+        const donRows = [...sums.entries()].sort((a,b) => b[1].total - a[1].total);
+        state.donations = donRows.map(([k,v]) => [k, v.total]);
+        $("donPill").textContent = `${fmt(totalDon)} 🪙`;
+        for (const [name, info] of donRows) {
+          const row = el("div", null, "rank-row");
+          row.dataset.q = name.toLowerCase();
+          row.append(info.id ? countryChip(info.id) : el("span", name), el("strong", `${fmt(info.total)} 🪙`));
+          donList.append(row);
+        }
+
+        // الدبلوماسية والتحالف
+        const dip = $("diplomacyBox"); dip.replaceChildren();
+        const allyId = target.allianceId || target.alliance;
+        const aCard = el("div", null, "card");
+        if (allyId) {
+          try {
+            const a = await call("alliance.getById", { allianceId: allyId });
+            const head = el("div", null, "entity");
+            head.append(makeAvatar(a.name || "Alliance", allianceSources(a), "lg"), el("strong", a.name || "تحالف"));
+            aCard.append(head);
+            const chips = el("div", null, "chips");
+            for (const m of (a.memberCountries || [])) {
+              const chip = el("span", null, "chip");
+              chip.append(countryChip(m.country || m.countryId || m));
+              chips.append(chip);
+            }
+            aCard.append(chips);
+          } catch (e) {
+            aCard.append(el("div", "تعذّر جلب التحالف: " + e.message, "err"));
+          }
+        } else aCard.textContent = "لا يوجد تحالف رسمي مسجل.";
+        dip.append(aCard);
+
+        const hCard = el("div", null, "card mt-8");
+        hCard.append(el("strong", "الحلفاء المباشرون"));
+        const hChips = el("div", null, "chips");
+        for (const aid of (target.allies || [])) {
+          const chip = el("span", null, "chip"); chip.append(countryChip(aid)); hChips.append(chip);
+        }
+        hCard.append(hChips.childNodes.length ? hChips : el("div", "لا يوجد حلفاء.", "sub"));
+        dip.append(hCard);
+
+        state.lastPayload = { country: target, battlesCount: activeBattles.length, donations: state.donations, syncedAt: new Date().toISOString() };
+        $("historyBox").textContent = JSON.stringify({
+          country: target.name,
+          money: target.money,
+          activeBattles: activeBattles.length,
+          topDonors: state.donations.slice(0, 5),
+          syncedAt: state.lastPayload.syncedAt
+        }, null, 2);
+
+        const stamp = "آخر تحديث: " + new Date().toLocaleString("ar-IQ");
+        $("apiStatus").textContent = stamp;
+        $("lastSync").textContent = stamp;
+        applyFilter();
       } catch (e) {
-        card(box, "تعذّر الجلب: " + e.message, "err");
+        $("apiStatus").textContent = "خطأ: " + e.message;
+      } finally {
+        $("refreshBtn").disabled = false;
       }
     }
 
     function applyFilter() {
       const q = $("filter").value.trim().toLowerCase();
-      for (const boxId of ["war", "don"]) {
-        for (const item of $(boxId).querySelectorAll("[data-search]")) {
-          const match = !q || item.dataset.search.toLowerCase().includes(q);
-          item.classList.toggle("hidden", !match);
+      for (const id of ["warList", "donList", "rankList"]) {
+        for (const row of $(id).children) {
+          const txt = (row.dataset.q || row.textContent || "").toLowerCase();
+          row.classList.toggle("hidden", Boolean(q) && !txt.includes(q));
         }
       }
     }
 
-    function exportDonationsCsv() {
-      if (!state.donations.length) return alert("لا توجد بيانات تبرعات لتصديرها.");
-      const rows = [["الدولة المتبرعة", "المبلغ"], ...state.donations.map(([k, v]) => [k, v])];
-      const csv = rows.map(r => r.map(x => `"${String(x).replaceAll('"', '""')}"`).join(",")).join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "iraq-donations.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
+    function openDrawer(){ $("backdrop").classList.remove("hidden"); $("drawer").classList.remove("hidden"); }
+    function closeDrawer(){ $("backdrop").classList.add("hidden"); $("drawer").classList.add("hidden"); }
 
-    async function load() {
-      $("go").disabled = true;
-      $("msg").textContent = "جارٍ الجلب…";
-      const summaryLines = [];
-
-      try {
-        const all = await call("country.getAllCountries");
-        const countries = Array.isArray(all) ? all : [];
-        state.countriesById = new Map(countries.map(c => [c._id, c]));
-
-        const iq = countries.find(c => c.name === "Iraq");
-        if (!iq) throw new Error("لم يتم العثور على العراق");
-
-        const nameOf = id => state.countriesById.get(id)?.name || "غير معروف";
-        $("countryTag").textContent = iq._id;
-
-        const hdrFlag = $("hdrFlag");
-        hdrFlag.replaceWith(Object.assign(makeAvatar("Iraq", pickImageUrl(iq, "country"), { lg: true }), { id: "hdrFlag" }));
-
-        await part("top", async box => {
-          const add = (label, val) => {
-            const d = el("div", null, "kpi");
-            d.append(el("b", val), el("span", label));
-            box.append(d);
-          };
-          const r = iq.rankings || {};
-          const dmg = (r.countryDamages || r.damages)?.value;
-          const wkDmg = (r.weeklyCountryDamages || r.weeklyDamages)?.value;
-
-          add("خزينة الدولة", fmtNum(iq.money));
-          add("ضرر الدولة", fmtNum(dmg));
-          add("ضرر الأسبوع", fmtNum(wkDmg));
-          summaryLines.push(`العراق | الخزينة: ${fmtNum(iq.money)} | ضرر الأسبوع: ${fmtNum(wkDmg)}`);
-
-          let mine = [];
-          try {
-            const regionsObj = await call("region.getRegionsObject");
-            mine = Object.values(regionsObj || {}).filter(x => x.country === iq._id);
-            add("الأراضي", String(mine.length));
-          } catch {
-            add("الأراضي", "—");
-          }
-
-          try {
-            const u = await call("upgrade.getMapUpgrades");
-            const ids = new Set(mine.map(x => x._id));
-            const list = Array.isArray(u) ? u : (u?.items || []);
-            const active = list.filter(x => ids.has(x.region || x.regionId) && x.status === "active");
-            add("قواعد عسكرية فعالة", String(active.filter(x => x.upgradeType === "base").length));
-            add("بنكرات فعالة", String(active.filter(x => x.upgradeType === "bunker").length));
-          } catch {
-            add("الترقيات", "—");
-          }
-        });
-
-        await part("ally", async box => {
-          const allyId = iq.allianceId || iq.alliance;
-          if (allyId) {
-            const a = await call("alliance.getById", { allianceId: allyId });
-            state.alliancesById.set(allyId, a);
-            const allyCard = el("div", null, "c");
-            const head = el("div", null, "entity");
-            head.append(makeAvatar(a.name || "تحالف", pickImageUrl(a, "alliance"), { lg: true, round: true }));
-            const titleBox = el("div");
-            titleBox.append(el("strong", a.name || "تحالف بدون اسم"), el("div", "التحالف الرسمي", "badge"));
-            head.append(titleBox);
-            allyCard.append(head);
-
-            const members = a.memberCountries || [];
-            if (members.length) {
-              const chips = el("div", null, "chips");
-              for (const m of members) {
-                const mid = m.country || m.countryId || m;
-                const chip = el("span", null, "chip");
-                chip.append(countryBadge(mid, true));
-                chips.append(chip);
-              }
-              allyCard.append(chips);
-            } else {
-              allyCard.append(el("div", "لا يوجد أعضاء مسجلون.", "meta"));
-            }
-            box.append(allyCard);
-            summaryLines.push(`التحالف: ${a.name || ""}`);
-          } else {
-            card(box, "لا يوجد تحالف نشط حالياً.");
-          }
-
-          const alliesCard = el("div", null, "c");
-          alliesCard.append(el("strong", "الحلفاء"));
-          const allies = iq.allies || [];
-          if (allies.length) {
-            const chips = el("div", null, "chips");
-            for (const aid of allies) {
-              const chip = el("span", null, "chip");
-              chip.append(countryBadge(aid, true));
-              chips.append(chip);
-            }
-            alliesCard.append(chips);
-          } else {
-            alliesCard.append(el("div", "لا يوجد حلفاء.", "meta"));
-          }
-          box.append(alliesCard);
-        });
-
-        await part("war", async box => {
-          const d = await call("battle.getBattles", { countryId: iq._id, isActive: true, limit: 15 });
-          const list = d?.items || [];
-          $("warCount").textContent = `${list.length} معركة`;
-          summaryLines.push(`المعارك النشطة: ${list.length}`);
-
-          if (!list.length) return card(box, "لا توجد معارك نشطة حالياً.");
-
-          for (const b of list) {
-            const side = b.attacker?.country === iq._id ? "attacker" : "defender";
-            const atkId = b.attacker?.country;
-            const defId = b.defender?.country;
-            const atkName = nameOf(atkId);
-            const defName = nameOf(defId);
-            const atkDmg = Number(b.attacker?.damages || 0);
-            const defDmg = Number(b.defender?.damages || 0);
-            const total = atkDmg + defDmg || 1;
-
-            const item = el("div", null, "c");
-            item.dataset.search = `${atkName} ${defName} ${side}`;
-
-            const head = el("div", null, "c-head");
-            const vs = el("div", null, "entity");
-            vs.append(countryBadge(atkId, true), el("strong", "ضد"), countryBadge(defId, true));
-            head.append(vs, el("span", side === "attacker" ? "مهاجم" : "مدافع", "badge"));
-            item.append(head);
-
-            const bar = el("div", null, "bar");
-            const atkBar = el("div", null, "bar-atk");
-            const defBar = el("div", null, "bar-def");
-            atkBar.style.width = `${(atkDmg / total) * 100}%`;
-            defBar.style.width = `${(defDmg / total) * 100}%`;
-            bar.append(atkBar, defBar);
-            item.append(bar);
-
-            item.append(el("div", `الضرر: ${fmtNum(atkDmg)} / ${fmtNum(defDmg)}`, "meta"));
-
-            try {
-              const orders = await call("battleOrder.getByBattle", { battleId: b._id, side });
-              const txt = Array.isArray(orders) && orders.length
-                ? orders.map(x => x.muName || x.text || x.priority || "أوردر").join("، ")
-                : "لا يوجد أوردر";
-              item.append(el("div", "الأوردرات: " + txt, "meta"));
-            } catch {}
-
-            try {
-              const rank = await call("battleRanking.getRanking", { battleId: b._id, dataType: "damage", type: "country", side });
-              const helpers = (rank?.rankings || rank?.items || []).slice(0, 5);
-              if (helpers.length) {
-                const row = el("div", null, "chips");
-                row.append(el("span", "أبرز المساعدين:", "meta"));
-                for (const x of helpers) {
-                  const chip = el("span", null, "chip");
-                  chip.append(countryBadge(x.country || x.entityId, true), el("span", fmtNum(x.value)));
-                  row.append(chip);
-                }
-                item.append(row);
-              }
-            } catch {}
-
-            const link = el("a", "فتح المعركة ↗");
-            link.href = "https://app.warera.io/battle/" + b._id;
-            link.target = "_blank";
-            link.rel = "noopener";
-            item.append(el("div", null, "meta")).lastChild.append(link);
-
-            box.append(item);
-          }
-        });
-
-        await part("don", async box => {
-          const d = await call("transaction.getPaginatedTransactions", {
-            countryId: iq._id,
-            transactionType: "donation",
-            limit: 100
-          }, true);
-          const sums = new Map();
-          let totalCoins = 0;
-
-          for (const t of (d?.items || [])) {
-            if (t.sellerCountryId !== iq._id) continue;
-            const donorId = t.buyerCountryId || "";
-            const donorName = donorId ? nameOf(donorId) : "غير محدد";
-            const amt = Number(t.money || 0);
-            const prev = sums.get(donorName) || { id: donorId, total: 0 };
-            prev.total += amt;
-            sums.set(donorName, prev);
-            totalCoins += amt;
-          }
-
-          const rows = [...sums.entries()].sort((a, b) => b[1].total - a[1].total);
-          state.donations = rows.map(([k, v]) => [k, v.total]);
-          $("donTotal").textContent = `الإجمالي: ${fmtNum(totalCoins)} 🪙`;
-
-          if (!rows.length) return card(box, "لا توجد تبرعات مسجلة.");
-
-          for (const [donorName, info] of rows) {
-            const item = el("div", null, "c c-head");
-            item.dataset.search = donorName;
-            item.append(
-              info.id ? countryBadge(info.id, true) : el("span", donorName),
-              el("strong", `${fmtNum(info.total)} 🪙`)
-            );
-            box.append(item);
-          }
-        });
-
-        state.summaryText = summaryLines.join("\n");
-        applyFilter();
-        $("msg").textContent = "آخر تحديث: " + new Date().toLocaleString("ar-IQ");
-      } catch (e) {
-        $("msg").textContent = "تعذّر الجلب: " + e.message;
-      } finally {
-        $("go").disabled = false;
-      }
-    }
-
-    $("key").value = localStorage.getItem(KEY_STORAGE) || "";
-    $("key").addEventListener("change", () => localStorage.setItem(KEY_STORAGE, $("key").value.trim()));
-    $("clearKey").onclick = () => { $("key").value = ""; localStorage.removeItem(KEY_STORAGE); };
-    $("go").onclick = load;
+    $("openDrawer").onclick = openDrawer;
+    $("closeDrawer").onclick = closeDrawer;
+    $("backdrop").onclick = closeDrawer;
+    $("refreshBtn").onclick = loadAll;
     $("filter").oninput = applyFilter;
-    $("exportCsv").onclick = exportDonationsCsv;
-    $("copySummary").onclick = async () => {
-      if (!state.summaryText) return;
-      await navigator.clipboard?.writeText(state.summaryText);
-      $("msg").textContent = "تم نسخ الملخص إلى الحافظة.";
-    };
+    $("countrySelect").onchange = e => { state.selectedName = e.target.value; loadAll(); };
 
-    $("autoRefresh").onchange = e => {
+    $("tokenInput").value = localStorage.getItem(TOKEN_KEY) || "";
+    $("tokenInput").onchange = () => localStorage.setItem(TOKEN_KEY, $("tokenInput").value.trim());
+    $("clearToken").onclick = () => { $("tokenInput").value = ""; localStorage.removeItem(TOKEN_KEY); };
+
+    $("autoChk").onchange = e => {
       clearInterval(state.timer);
-      if (e.target.checked) state.timer = setInterval(load, 60000);
+      if (e.target.checked) state.timer = setInterval(loadAll, 60000);
     };
 
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.onclick = () => {
-        state.activeTab = btn.dataset.tab;
-        document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
-        document.querySelectorAll("section[data-section]").forEach(sec => {
-          const list = sec.dataset.section.split(" ");
-          sec.classList.toggle("hidden", state.activeTab !== "all" && !list.includes(state.activeTab));
-        });
-      };
+    const exportCsv = () => downloadFile("donations.csv", "\uFEFF" + [["Donor","Amount"], ...state.donations].map(r => r.map(x => `"${String(x).replaceAll('"','""')}"`).join(",")).join("\n"), "text/csv;charset=utf-8");
+    const exportJson = () => downloadFile("country-data.json", JSON.stringify(state.lastPayload || {}, null, 2), "application/json");
+    $("csvBtn").onclick = exportCsv; $("exportCsvDrawer").onclick = exportCsv;
+    $("jsonBtn").onclick = exportJson; $("exportJsonDrawer").onclick = exportJson;
+
+    $("copyBrief").onclick = async () => {
+      const p = state.lastPayload;
+      if (!p) return;
+      const txt = `${p.country.name} | الخزينة: ${fmt(p.country.money)} | المعارك: ${p.battlesCount} | أكبر متبرع: ${p.donations[0]?.[0] || "—"}`;
+      await navigator.clipboard?.writeText(txt);
+      $("apiStatus").textContent = "تم نسخ التقرير";
+    };
+
+    document.querySelectorAll(".bottom-nav button").forEach(btn => {
+      btn.onclick = () => setTab(btn.dataset.nav);
     });
 
-    load();
+    renderMinistries();
+    loadAll();
   </script>
 </body>
 </html>
