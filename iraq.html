@@ -221,7 +221,6 @@
     const TOKEN_KEY = "warera_wae_token_v2";
     const $ = id => document.getElementById(id);
 
-    // خريطة ISO-2 سريعة لأشهر الدول لتأمين صور الأعلام عند غيابها عن الـ API
     const ISO_MAP = {
       "Iraq":"iq","Algeria":"dz","Saudi Arabia":"sa","United Arab Emirates":"ae","Oman":"om",
       "Bahrain":"bh","Qatar":"qa","Kuwait":"kw","Jordan":"jo","Lebanon":"lb","Palestine":"ps",
@@ -232,10 +231,7 @@
       "Belgium":"be","South Africa":"za","Andorra":"ad","Congo":"cg","Iran":"ir","Niger":"ne","Burkina Faso":"bf"
     };
 
-    // قاموس شعارات تحالفات اختياري (يمكن تحديثه من ملف alliance-logos.json في المستودع)
-    const ALLIANCE_OVERRIDES = {
-      // مثال: ".P.A.S.T.A": "https://.../pasta.png"
-    };
+    const ALLIANCE_OVERRIDES = {};
 
     const MINISTRIES = [
       { id:"overview", title:"النظرة العامة", desc:"خلاصة الدولة، الموارد والترتيب العالمي", badge:"عام", color:"rgba(245,158,11,.18)", ico:"📊" },
@@ -424,7 +420,6 @@
         $("hdrSub").textContent = `ID: ${target._id}`;
         $("hdrAvatar").replaceWith(Object.assign(makeAvatar(target.name, countrySources(target), "lg"), { id: "hdrAvatar" }));
 
-        // الأراضي والترقيات
         let mine = [];
         try {
           const regObj = await call("region.getRegionsObject");
@@ -441,7 +436,6 @@
           bunkers = active.filter(u => u.upgradeType === "bunker").length;
         } catch {}
 
-        // المؤشرات والترتيب العالمي
         const r = target.rankings || {};
         const kpis = [
           ["خزينة الدولة", fmt(target.money), "النقد المتاح", "gold"],
@@ -470,7 +464,6 @@
           rankList.append(row);
         }
 
-        // البنية التحتية
         const infraGrid = $("infraGrid"); infraGrid.replaceChildren();
         for (const [t, v, tone] of [["قواعد عسكرية نشطة", bases, ""], ["مخابئ نشطة", bunkers, "gold"], ["الأقاليم", mine.length, "blue"], ["الحلفاء المباشرون", (target.allies || []).length, "purple"]]) {
           const b = el("div", null, "kpi " + tone);
@@ -478,7 +471,6 @@
           infraGrid.append(b);
         }
 
-        // الحروب الجارية
         const warList = $("warList"); warList.replaceChildren();
         let activeBattles = [];
         try {
@@ -506,7 +498,6 @@
           warList.append(card);
         }
 
-        // صدارة الوحدات (تجريبية حسب توفر الـ endpoint)
         const muList = $("muList"); muList.replaceChildren();
         try {
           const mu = await call("mu.getLeaderboard", { countryId: target._id, limit: 5 });
@@ -522,7 +513,6 @@
           muList.append(el("div", "قسم صدارة الوحدات بانتظار مطابقة endpoint أو صلاحية التوكن.", "card sub"));
         }
 
-        // التبرعات
         const donList = $("donList"); donList.replaceChildren();
         const sums = new Map(); let totalDon = 0;
         try {
@@ -548,7 +538,6 @@
           donList.append(row);
         }
 
-        // الدبلوماسية والتحالف
         const dip = $("diplomacyBox"); dip.replaceChildren();
         const allyId = target.allianceId || target.alliance;
         const aCard = el("div", null, "card");
