@@ -1,0 +1,51 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مركز العراق</title>
+<style>
+body{margin:0;background:#0b0b0b;color:#f4f4f4;font:15px/1.7 system-ui,sans-serif}
+header{border-top:8px solid #ce1126;border-bottom:8px solid #007a3d;background:#fff;color:#007a3d;text-align:center;font-weight:700;padding:6px}
+main{max-width:640px;margin:auto;padding:10px}
+h2{font-size:1.05rem;border-right:5px solid #ce1126;padding-right:8px;margin:18px 0 6px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.g div,.c{background:#161616;border-radius:8px;padding:8px;text-align:center;border-bottom:3px solid #007a3d}
+.g b{display:block;font-size:1.3rem}.c{text-align:right;margin-top:6px}
+a{color:#3fc47a}input,button{font:inherit;width:100%;box-sizing:border-box;padding:9px;margin-top:6px;border-radius:8px;border:1px solid #333;background:#161616;color:#fff}
+</style></head><body>
+<header>الله أكبر<br>مركز إحصائيات العراق</header>
+<main><a href="./">رجوع للأداة</a>
+<input id="key" type="password" placeholder="توكن wae_ (اختياري)"><button id="go">تحديث</button><p id="msg"></p>
+<div class="g" id="top"></div>
+<h2>التحالف والحلفاء</h2><div id="ally"></div>
+<h2>الحروب الجارية والأوردرات</h2><div id="war"></div>
+<h2>الدعم المالي (آخر 100 تبرع)</h2><div id="don"></div>
+</main><script>
+const $=i=>document.getElementById(i),API="https://api2.warera.io/trpc/";
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const n=v=>Number(v||0).toLocaleString("en",{notation:"compact",maximumFractionDigits:2});
+async function call(p,input={},post){const h={"Content-Type":"application/json"},k=$("key").value.trim();if(k)h["X-API-Key"]=k;
+const r=await fetch(API+p+(post?"":"?input="+encodeURIComponent(JSON.stringify(input))),post?{method:"POST",headers:h,body:JSON.stringify(input)}:{headers:k?{"X-API-Key":k}:{}});
+if(!r.ok)throw Error(r.status==401?"يحتاج توكن صحيح":r.status==429?"حد الطلبات، انتظر دقيقة":"خطأ "+r.status);return(await r.json()).result.data}
+const card=(box,t)=>box.append(el("div",t,"c"));
+async function part(id,fn){$(id).replaceChildren();try{await fn($(id))}catch(e){card($(id),"تعذّر الجلب: "+e.message)}}
+async function load(){$("go").disabled=true;$("msg").textContent="جارٍ الجلب…";
+try{const all=await call("country.getAllCountries"),iq=all.find(c=>c.name=="Iraq"),name=id=>all.find(c=>c._id==id)?.name||"غير معروف";
+await part("top",async box=>{const add=(l,v)=>{const d=el("div");d.append(el("b",v),el("span",l));box.append(d)};
+add("خزينة الدولة",n(iq.money));
+const r=iq.rankings||{};add("ضرر الدولة",n((r.countryDamages||r.damages)?.value));add("ضرر الأسبوع",n((r.weeklyCountryDamages||r.weeklyDamages)?.value));
+let mine=[];try{mine=Object.values(await call("region.getRegionsObject")).filter(x=>x.country==iq._id);add("الأراضي",mine.length)}catch{add("الأراضي","—")}
+try{const u=await call("upgrade.getMapUpgrades"),ids=new Set(mine.map(x=>x._id)),a=(Array.isArray(u)?u:u.items).filter(x=>ids.has(x.region||x.regionId)&&x.status=="active"),c=t=>a.filter(x=>x.upgradeType==t).length;
+add("قواعد عسكرية فعالة",c("base"));add("بنكرات فعالة",c("bunker"))}catch{add("القواعد","—")}});
+await part("ally",async box=>{const id=iq.allianceId||iq.alliance;
+if(id){const a=await call("alliance.getById",{allianceId:id});card(box,`${a.name}: ${(a.memberCountries||[]).map(m=>name(m.country||m.countryId||m)).join("، ")}`)}else card(box,"ماكو تحالف");
+card(box,"الحلفاء: "+((iq.allies||[]).map(name).join("، ")||"ماكو"))});
+await part("war",async box=>{const d=await call("battle.getBattles",{countryId:iq._id,isActive:true,limit:10}),list=d.items||[];
+if(!list.length)return card(box,"ماكو معارك حالياً");
+for(const b of list){const side=b.attacker.country==iq._id?"attacker":"defender",c=el("div",null,"c");
+c.append(el("b",`${name(b.attacker.country)} ضد ${name(b.defender.country)}`),el("div",`الضرر: ${n(b.attacker.damages)} / ${n(b.defender.damages)}`));
+try{const o=await call("battleOrder.getByBattle",{battleId:b._id,side});c.append(el("div",o.length?"الأوردرات: "+o.map(x=>x.muName||x.text||x.priority||"أوردر").join("، "):"ماكو أوردر"))}catch{}
+try{const k=await call("battleRanking.getRanking",{battleId:b._id,dataType:"damage",type:"country",side});
+c.append(el("div","المساعدين: "+(k.rankings||k.items||[]).slice(0,5).map(x=>`${name(x.country||x.entityId)} ${n(x.value)}`).join("، ")))}catch{}
+const a=el("a","فتح المعركة");a.href="https://app.warera.io/battle/"+b._id;a.target="_blank";c.append(a);box.append(c)}});
+await part("don",async box=>{const d=await call("transaction.getPaginatedTransactions",{countryId:iq._id,transactionType:"donation",limit:100},true),s={};
+for(const t of d.items){if(t.sellerCountryId!=iq._id)continue;const k=t.buyerCountryId?name(t.buyerCountryId):"غير محدد";s[k]=(s[k]||0)+(t.money||0)}
+const rows=Object.entries(s).sort((a,b)=>b[1]-a[1]);if(!rows.length)card(box,"ماكو تبرعات");rows.forEach(([k,v])=>card(box,`${k}: ${n(v)} 🪙`))});
+$("msg").textContent="آخر تحديث: "+new Date().toLocaleString("ar-IQ")}catch(e){$("msg").textContent="تعذّر الجلب: "+e.message}$("go").disabled=false}
+$("go").onclick=load;load();
+</script></body></html>
