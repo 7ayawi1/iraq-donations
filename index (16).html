@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متبرعو العراق</title>
+<style>
+body{margin:0 auto;max-width:640px;padding:16px;font:16px/1.6 system-ui,sans-serif;color:#eef5f0}
+.flag{position:fixed;inset:-4vh 0;z-index:-1;display:flex;direction:ltr;background:#000}
+.flag i{flex:1;background-size:100vw 100%;animation:wave 3s ease-in-out infinite alternate}
+@keyframes wave{from{transform:translateY(-2.5vh);filter:brightness(1.1)}to{transform:translateY(2.5vh);filter:brightness(.75)}}
+.tick{overflow:hidden;direction:ltr;margin-top:8px}
+.tick div{display:flex;width:max-content;animation:run 30s linear infinite}
+.tick span{direction:rtl;display:flex;align-items:center;gap:8px;margin-right:8px;padding:6px 14px;background:rgba(14,22,17,.93);border-radius:30px;white-space:nowrap}
+@keyframes run{to{transform:translateX(-50%)}}
+h2{display:inline-block;margin:10px 0 0;padding:0 12px;font-size:1rem;background:rgba(14,22,17,.93);border-radius:8px}
+@media(prefers-reduced-motion:reduce){.flag i,.tick div{animation:none}.tick{overflow-x:auto}}
+header,select,li,button{background:rgba(14,22,17,.93);border-radius:12px}
+header{padding:12px;text-align:center}h1{margin:0;font-size:1.4rem}
+select,button{width:100%;padding:12px;margin-top:8px;border:0;color:inherit;font:inherit}
+button{background:#007a3d}
+ol{list-style:none;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:10px;margin-top:6px}
+li:nth-child(-n+5){border-inline-start:5px solid #f0bd35}
+img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+li div{flex:1;min-width:0;overflow-wrap:anywhere}small{display:block;color:#a3b8aa}
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<header><h1>🇮🇶 متبرعو العراق</h1><small id="msg">نحمّل البيانات…</small></header>
+<h2>🏆 توب الأسبوع</h2><div class="tick" id="tw"></div>
+<h2>👑 توب الكلي</h2><div class="tick" id="ta"></div>
+<select id="week" hidden aria-label="الأسبوع"></select>
+<ol id="list"></ol>
+<button id="copy" hidden>انسخ أفضل 5</button>
+<script>
+const flag="url(\"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" preserveAspectRatio="none"><path fill="#ce1126" d="M0 0h300v100H0z"/><path fill="#fff" d="M0 100h300v100H0z"/><path d="M0 200h300v100H0z"/><text x="150" y="168" font-size="48" font-weight="bold" text-anchor="middle" fill="#007a3d">الله أكبر</text></svg>')+"\")";
+for(let i=0;i<24;i++){const p=document.createElement('i');p.style.backgroundImage=flag;p.style.backgroundPosition=(-i*100/24)+'vw 0';p.style.animationDelay=(i*.18-6)+'s';document.querySelector('.flag').append(p)}
+const DATA='https://raw.githubusercontent.com/alhyawykazm5-lang/iraq-donations/main/data.json';
+const $=id=>document.getElementById(id), num=x=>+x.toFixed(2);
+const el=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
+let data,top5='';
+function rank(w){
+  const sum={};
+  for(const [k,people] of Object.entries(data.weeks)){
+    if(w!=='all'&&k!==w)continue;
+    for(const [id,[money,n,mask]] of Object.entries(people)){
+      const u=sum[id]??={id,total:0,n:0,days:0};
+      u.total+=money;u.n+=n;u.days+=mask.toString(2).split('1').length-1;
+    }
+  }
+  return Object.values(sum).sort((a,b)=>b.total-a.total);
+}
+function ticker(box,list){
+  if(!list.length){box.textContent='';return}
+  let top=list.slice(0,10);while(top.length<8)top=top.concat(list.slice(0,10));
+  const track=el('div');
+  for(const u of [...top,...top]){
+    const [name=u.id,,avatar]=data.users[u.id]||[],card=el('span');
+    if(avatar){const img=el('img');img.src=avatar;img.alt='';card.append(img)}
+    card.append(el('b',name),el('b',num(u.total)+' 🪙'));track.append(card);
+  }
+  track.style.animationDuration=top.length*4+'s';box.replaceChildren(track);
+}
+function show(){
+  const all=rank($('week').value);
+  $('list').replaceChildren(...all.map((u,i)=>{
+    const [name=u.id,level='؟',avatar]=data.users[u.id]||[];u.name=name;
+    const li=el('li'),box=el('div',name);
+    box.append(el('small','لفل '+(level??'؟')+'، '+u.days+' أيام تبرع، '+u.n+' مرة'));
+    li.append(el('b',i+1));
+    if(avatar){const img=el('img');img.src=avatar;img.alt='';img.loading='lazy';li.append(img)}
+    li.append(box,el('b',num(u.total)+' 🪙'));return li;
+  }));
+  $('msg').textContent=all.length+' متبرع، المجموع '+num(all.reduce((s,u)=>s+u.total,0))+' 🪙. آخر تحديث: '+new Date(data.updated).toLocaleString('ar-IQ');
+  top5='🇮🇶 أفضل 5 متبرعين\n'+$('week').selectedOptions[0].text+'\n'+all.slice(0,5).map((u,i)=>(i+1)+'. '+u.name+' : '+num(u.total)+' 🪙').join('\n');
+  $('copy').hidden=!all.length;
+}
+fetch(DATA,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  data=d;d.weeks[d.until]??={};
+  for(const w of Object.keys(d.weeks).sort().reverse())$('week').add(new Option((w===d.until?'آخر أسبوع، من ':'أسبوع ')+w,w));
+  $('week').add(new Option('كل الأسابيع (المجموع)','all'));
+  $('week').hidden=false;$('week').onchange=show;show();
+  ticker($('tw'),rank(d.until));ticker($('ta'),rank('all'));
+}).catch(()=>$('msg').textContent='البيانات بعدها ما جاهزة. ارجع بعد شوية.');
+$('copy').onclick=()=>navigator.clipboard.writeText(top5).then(()=>$('msg').textContent='انتسخ',()=>$('msg').textContent=top5);
+</script>
+</body>
+</html>
