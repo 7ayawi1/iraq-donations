@@ -26,4 +26,49 @@ function weekOf(t) {
 
 async function main() {
   let data = { weeks: {}, users: {} };
-  if (fs.existsSync('data.json')) data = JSON.parse(fs.readFileSync('data.js
+  if (fs.existsSync('data.json')) data = JSON.parse(fs.readFileSync('data.json', 'utf8'));
+  const from = data.until || '';
+  const now = weekOf(Date.now());
+
+  const iraq = (await call('country.getAllCountries', {})).find(c => c.name === 'Iraq');
+  if (!iraq) throw new Error('Iraq not found');
+
+  const fresh = { [now]: {} };
+  let cursor, pages = 0;
+  do {
+    const d = await call('transaction.getPaginatedTransactions',
+      { countryId: iraq._id, transactionType: 'donation', limit: 100, ...(cursor && { cursor }) });
+    for (const t of d.items) {
+      const w = weekOf(t.createdAt);
+      if (w < from || t.sellerCountryId !== iraq._id || !t.buyerId) continue;
+      const u = (fresh[w] ??= {})[t.buyerId] ??= [0, 0, 0];
+      u[0] = +(u[0] + (t.money || 0)).toFixed(3);
+      u[1]++;
+      u[2] |= 1 << local(t.createdAt).getUTCDay();
+    }
+    cursor = d.nextCursor;
+    if (d.items.some(t => weekOf(t.createdAt) < from)) cursor = null;
+    if (++pages % 25 === 0) console.log('pages', pages);
+    if (cursor && pages >= 5000) throw new Error('history too long');
+    await wait(300);
+  } while (cursor);
+  Object.assign(data.weeks, fresh);
+
+  const ids = new Set(Object.keys(fresh[now]));
+  for (const week of Object.values(data.weeks))
+    for (const id of Object.keys(week)) if (!data.users[id]) ids.add(id);
+  for (const id of ids) {
+    try {
+      const p = await call('user.getUserLite', { userId: id });
+      data.users[id] = [p.username, p.leveling?.level ?? null, p.avatarUrl || ''];
+    } catch (e) { console.log(id, e.message); }
+    await wait(300);
+  }
+
+  data.until = now;
+  data.updated = new Date().toISOString();
+  fs.writeFileSync('data.json', JSON.stringify(data));
+  console.log('done, pages', pages, 'users', Object.keys(data.users).length);
+}
+
+main().catch(e => { console.error(e.message); process.exit(1); });
